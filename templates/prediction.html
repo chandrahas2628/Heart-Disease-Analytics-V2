@@ -1,0 +1,531 @@
+{% extends "base.html" %}
+
+{% block title %}
+Heart Disease Prediction
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- ========================= -->
+    <!-- PAGE HEADER -->
+    <!-- ========================= -->
+
+    <div class="row mb-5">
+
+        <div class="col-12 text-center">
+
+            <h1 class="fw-bold">
+
+                <i class="bi bi-heart-pulse-fill text-danger"></i>
+
+                Heart Disease Risk Prediction
+
+            </h1>
+
+            <p class="text-muted">
+
+                Enter the patient's clinical information to estimate the
+                probability of developing Coronary Heart Disease (CHD)
+                within the next 10 years using the trained Machine Learning model.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- FORM + RESULT -->
+    <!-- ========================= -->
+
+    <div class="row g-4">
+
+        <!-- ================================= -->
+        <!-- LEFT COLUMN -->
+        <!-- ================================= -->
+
+        <div class="col-lg-7">
+
+            <div class="custom-card p-4 shadow-sm">
+
+                <h3 class="mb-4">
+
+                    <i class="bi bi-person-vcard-fill text-primary"></i>
+
+                    Patient Information
+
+                </h3>
+
+                <form method="POST">
+
+                    <div class="row g-3">
+
+                        <!-- Gender -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+
+                                Gender
+
+                            </label>
+
+                            <select class="form-select" name="male" required>
+
+                                <option value="">Select</option>
+
+                                <option value="1">Male</option>
+
+                                <option value="0">Female</option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Age -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+
+                                Age
+
+                            </label>
+
+                            <input type="number" class="form-control" name="age" min="20" max="100" required>
+
+                        </div>
+
+                        <!-- Education -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+
+                                Education Level
+
+                            </label>
+
+                            <select class="form-select" name="education" required>
+
+                                <option value="">Select</option>
+
+                                <option value="1">Level 1</option>
+
+                                <option value="2">Level 2</option>
+
+                                <option value="3">Level 3</option>
+
+                                <option value="4">Level 4</option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Smoker -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+
+                                Current Smoker
+
+                            </label>
+
+                            <select class="form-select" name="currentSmoker" required>
+
+                                <option value="">Select</option>
+
+                                <option value="1">Yes</option>
+
+                                <option value="0">No</option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Cigarettes -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+
+                                Cigarettes / Day
+
+                            </label>
+
+                            <input type="number" class="form-control" name="cigsPerDay" min="0" max="70" value="0"
+                                required>
+
+                        </div>
+
+                        <!-- BP Medication -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+
+                                BP Medication
+
+                            </label>
+
+                            <select class="form-select" name="BPMeds" required>
+
+                                <option value="">Select</option>
+
+                                <option value="1">Yes</option>
+
+                                <option value="0">No</option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Stroke -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+
+                                Previous Stroke
+
+                            </label>
+
+                            <select class="form-select" name="prevalentStroke" required>
+
+                                <option value="">Select</option>
+
+                                <option value="1">Yes</option>
+
+                                <option value="0">No</option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Hypertension -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+
+                                Hypertension
+
+                            </label>
+
+                            <select class="form-select" name="prevalentHyp" required>
+
+                                <option value="">Select</option>
+
+                                <option value="1">Yes</option>
+
+                                <option value="0">No</option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Diabetes -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+
+                                Diabetes
+
+                            </label>
+
+                            <select class="form-select" name="diabetes" required>
+
+                                <option value="">Select</option>
+
+                                <option value="1">Yes</option>
+
+                                <option value="0">No</option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Cholesterol -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+
+                                Total Cholesterol (mg/dL)
+
+                            </label>
+
+                            <input type="number" class="form-control" name="totChol" required>
+
+                        </div>
+                        <!-- Systolic BP -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+
+                                Systolic Blood Pressure (mmHg)
+
+                            </label>
+
+                            <input type="number" class="form-control" name="sysBP" min="80" max="300" required>
+
+                        </div>
+
+                        <!-- Diastolic BP -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+
+                                Diastolic Blood Pressure (mmHg)
+
+                            </label>
+
+                            <input type="number" class="form-control" name="diaBP" min="40" max="200" required>
+
+                        </div>
+
+                        <!-- BMI -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+
+                                BMI
+
+                            </label>
+
+                            <input type="number" step="0.1" class="form-control" name="BMI" min="10" max="60" required>
+
+                        </div>
+
+                        <!-- Heart Rate -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+
+                                Heart Rate (bpm)
+
+                            </label>
+
+                            <input type="number" class="form-control" name="heartRate" min="30" max="220" required>
+
+                        </div>
+
+                        <!-- Glucose -->
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+
+                                Glucose (mg/dL)
+
+                            </label>
+
+                            <input type="number" class="form-control" name="glucose" min="40" max="500" required>
+
+                        </div>
+
+                    </div>
+
+                    <!-- BUTTONS -->
+
+                    <div class="mt-4 d-flex gap-3">
+
+                        <button type="submit" class="btn btn-danger btn-lg">
+
+                            <i class="bi bi-heart-pulse-fill"></i>
+
+                            Predict Risk
+
+                        </button>
+
+                        <button type="reset" class="btn btn-outline-secondary btn-lg">
+
+                            <i class="bi bi-arrow-clockwise"></i>
+
+                            Reset
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- ================================= -->
+        <!-- RIGHT COLUMN -->
+        <!-- ================================= -->
+
+        <div class="col-lg-5">
+
+            <div class="custom-card p-4 shadow-sm">
+
+                <h3 class="mb-4">
+
+                    <i class="bi bi-clipboard2-pulse-fill text-success"></i>
+
+                    Prediction Result
+
+                </h3>
+
+                {% if error_message %}
+
+                <div class="alert alert-danger">
+
+                    {{ error_message }}
+
+                </div>
+
+                {% endif %}
+
+                {% if prediction is not none %}
+
+                {% if prediction == 1 %}
+
+                <div class="alert alert-danger">
+
+                    <h4>
+
+                        High Probability of CHD
+
+                    </h4>
+
+                    <p>
+
+                        The model predicts an increased likelihood
+                        of Coronary Heart Disease.
+
+                    </p>
+
+                </div>
+
+                {% elif prediction == 0 %}
+
+                <div class="alert alert-success">
+
+                    <h4>
+
+                        Low Probability of CHD
+
+                    </h4>
+
+                    <p>
+
+                        The model predicts a lower likelihood
+                        of Coronary Heart Disease.
+
+                    </p>
+
+                </div>
+
+                {% else %}
+
+                <div class="alert alert-warning">
+
+                    {{ prediction }}
+
+                </div>
+
+                {% endif %}
+
+                {% if probability is not none %}
+
+                <hr>
+
+                <h5>
+
+                    Prediction Probability
+
+                </h5>
+
+                <h2 class="text-primary">
+
+                    {{ "%.2f"|format(probability*100) }} %
+
+                </h2>
+
+                {% endif %}
+
+                {% if risk_level %}
+
+                <span class="badge bg-primary fs-6">
+
+                    {{ risk_level }}
+
+                </span>
+
+                {% endif %}
+
+                {% if gauge %}
+
+                <div class="mt-4">
+
+                    {{ gauge|safe }}
+
+                </div>
+
+                {% endif %}
+
+                {% if recommendations %}
+
+                <hr>
+
+                <h5>
+
+                    Health Recommendations
+
+                </h5>
+
+                <ul class="list-group">
+
+                    {% for item in recommendations %}
+
+                    <li class="list-group-item">
+
+                        {{ item }}
+
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+                {% endif %}
+
+                {% else %}
+
+                <div class="text-center text-muted py-5">
+
+                    <i class="bi bi-heart-pulse fs-1"></i>
+
+                    <p class="mt-3">
+
+                        Enter patient information and click
+                        <strong>Predict Risk</strong> to generate
+                        a prediction.
+
+                    </p>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,241 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Heart Disease Analytics{% endblock %}
+
+{% block content %}
+
+<!-- ================= Hero Section ================= -->
+
+<section class="hero-section fade-in">
+
+    <div class="row align-items-center">
+
+        <div class="col-lg-7">
+
+            <h1 class="display-4 fw-bold mb-3">
+                Heart Disease Analytics
+            </h1>
+
+            <p class="lead mb-4">
+                Analyze heart disease trends, visualize patient data,
+                and predict the risk of coronary heart disease using
+                Machine Learning and interactive analytics.
+            </p>
+
+            <a href="{{ url_for('dashboard') }}" class="btn btn-light btn-lg me-3">
+
+                <i class="bi bi-bar-chart-fill"></i>
+                Explore Dashboard
+
+            </a>
+
+            <a href="{{ url_for('prediction') }}" class="btn btn-outline-light btn-lg">
+
+                <i class="bi bi-heart-pulse-fill"></i>
+                Predict Risk
+
+            </a>
+
+        </div>
+
+        <div class="col-lg-5 text-center mt-5 mt-lg-0">
+
+            <i class="bi bi-heart-pulse-fill" style="font-size:9rem;"></i>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= Features ================= -->
+
+<section class="mb-5">
+
+    <div class="text-center mb-5">
+
+        <h2 class="fw-bold">
+            Key Features
+        </h2>
+
+        <p class="text-muted">
+            Everything required for healthcare analytics in one platform.
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="custom-card p-4 h-100">
+
+                <div class="text-primary mb-3">
+
+                    <i class="bi bi-bar-chart-line-fill fs-1"></i>
+
+                </div>
+
+                <h4>Interactive Dashboard</h4>
+
+                <p>
+
+                    Explore healthcare data using professional Plotly
+                    visualizations, KPI cards and interactive charts.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="custom-card p-4 h-100">
+
+                <div class="text-success mb-3">
+
+                    <i class="bi bi-cpu-fill fs-1"></i>
+
+                </div>
+
+                <h4>Machine Learning</h4>
+
+                <p>
+
+                    Predict the probability of coronary heart disease
+                    using a trained machine learning model.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="custom-card p-4 h-100">
+
+                <div class="text-danger mb-3">
+
+                    <i class="bi bi-activity fs-1"></i>
+
+                </div>
+
+                <h4>Healthcare Insights</h4>
+
+                <p>
+
+                    Discover important trends and risk factors from
+                    the Framingham Heart Study dataset.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= Workflow ================= -->
+
+<section class="mb-5">
+
+    <div class="row align-items-center">
+
+        <div class="col-lg-6">
+
+            <h2 class="fw-bold mb-4">
+
+                Project Workflow
+
+            </h2>
+
+            <ul class="list-group">
+
+                <li class="list-group-item">
+                    ✔ Collect Patient Data
+                </li>
+
+                <li class="list-group-item">
+                    ✔ Analyze Healthcare Trends
+                </li>
+
+                <li class="list-group-item">
+                    ✔ Visualize Interactive Charts
+                </li>
+
+                <li class="list-group-item">
+                    ✔ Predict Heart Disease Risk
+                </li>
+
+                <li class="list-group-item">
+                    ✔ Generate Personalized Recommendations
+                </li>
+
+            </ul>
+
+        </div>
+
+        <div class="col-lg-6 mt-5 mt-lg-0">
+
+            <div class="custom-card p-5 text-center">
+
+                <i class="bi bi-diagram-3-fill text-primary" style="font-size:5rem;"></i>
+
+                <h3 class="mt-4">
+
+                    Data → Analytics → Prediction
+
+                </h3>
+
+                <p>
+
+                    Our workflow transforms healthcare data into
+                    meaningful insights that support clinical
+                    decision-making.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= Call To Action ================= -->
+
+<section class="hero-section text-center">
+
+    <h2 class="fw-bold mb-3">
+
+        Ready to Explore?
+
+    </h2>
+
+    <p class="mb-4">
+
+        Dive into interactive analytics or predict the risk
+        of heart disease using our machine learning model.
+
+    </p>
+
+    <a href="{{ url_for('dashboard') }}" class="btn btn-light btn-lg me-3">
+
+        Dashboard
+
+    </a>
+
+    <a href="{{ url_for('prediction') }}" class="btn btn-outline-light btn-lg">
+
+        Prediction
+
+    </a>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}404 | Page Not Found{% endblock %}
+
+{% block content %}
+
+<section class="py-5 text-center">
+
+    <div class="container">
+
+        <div class="display-1 fw-bold text-primary">
+            404
+        </div>
+
+        <i class="bi bi-exclamation-triangle-fill text-warning display-1 mb-4"></i>
+
+        <h1 class="fw-bold mb-3">
+            Page Not Found
+        </h1>
+
+        <p class="lead text-muted mb-4">
+
+            Sorry, the page you are looking for does not exist
+            or may have been moved.
+
+        </p>
+
+        <div class="row justify-content-center mb-5">
+
+            <div class="col-lg-7">
+
+                <div class="card shadow border-0">
+
+                    <div class="card-body p-4">
+
+                        <h4 class="text-primary mb-3">
+
+                            What would you like to do?
+
+                        </h4>
+
+                        <div class="d-grid gap-3">
+
+                            <a href="{{ url_for('home') }}" class="btn btn-primary btn-lg">
+
+                                <i class="bi bi-house-fill"></i>
+
+                                Back to Home
+
+                            </a>
+
+                            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-primary">
+
+                                <i class="bi bi-bar-chart-fill"></i>
+
+                                Open Dashboard
+
+                            </a>
+
+                            <a href="{{ url_for('prediction') }}" class="btn btn-outline-success">
+
+                                <i class="bi bi-heart-pulse-fill"></i>
+
+                                Heart Disease Prediction
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

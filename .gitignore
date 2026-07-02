@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+.venv/
+env/
+
+# IDE Files
+.vscode/
+.idea/
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Environment Variables
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Build Files
+build/
+dist/
+
+# Logs
+*.log
+
+# Python Cache
+.pytest_cache/
+
+# Coverage
+.coverage
+htmlcov/
+
+# Temporary Files
+*.tmp
+*.bak
+
+# Flask
+instance/
+.webassets-cache/
+
+# Bytecode
+*.pyo
+*.pyd
+
+# SQLite (if added in future)
+*.db
+*.sqlite3

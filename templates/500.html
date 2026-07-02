@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}500 | Internal Server Error{% endblock %}
+
+{% block content %}
+
+<section class="py-5 text-center">
+
+    <div class="container">
+
+        <div class="display-1 fw-bold text-danger">
+            500
+        </div>
+
+        <i class="bi bi-bug-fill display-1 text-danger mb-4"></i>
+
+        <h1 class="fw-bold">
+
+            Something Went Wrong
+
+        </h1>
+
+        <p class="lead text-muted mb-4">
+
+            An unexpected error occurred while processing
+            your request.
+
+            Please try again in a few moments.
+
+        </p>
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-7">
+
+                <div class="card shadow border-0">
+
+                    <div class="card-body p-4">
+
+                        <h4 class="text-primary">
+
+                            Suggested Actions
+
+                        </h4>
+
+                        <ul class="list-group list-group-flush my-4">
+
+                            <li class="list-group-item">
+
+                                Refresh the page
+
+                            </li>
+
+                            <li class="list-group-item">
+
+                                Return to the Home page
+
+                            </li>
+
+                            <li class="list-group-item">
+
+                                Try again later if the issue persists
+
+                            </li>
+
+                        </ul>
+
+                        <a href="{{ url_for('home') }}" class="btn btn-primary btn-lg">
+
+                            <i class="bi bi-house-fill"></i>
+
+                            Return Home
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
